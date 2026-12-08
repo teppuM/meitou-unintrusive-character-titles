@@ -1,0 +1,31 @@
+# Unintrusive Character Titles
+
+Display-only name prefixes, suffixes, and replacement templates (`{$n}`) for your player characters in [MeitouClient](https://meitou.kenshi.wiki), tucked neatly inside the Squads management tab.
+
+Requires MeitouClient 0.27.0 or newer. The original Kenshi ignores this mod.
+
+## What it does
+
+- Adds a **CHARACTER TITLES** button right beside **ADD SQUAD** inside the Squads management tab, keeping the character status panel and right-click menus completely untouched.
+- Sets a display-only **Prefix**, **Suffix**, and/or **Replace** template (using `{$n}` to insert the character's regular name) for any of your own player characters, keeping exact typed spacing and showing a live preview as you type.
+- Controls where each character's formatted name appears with eight per-character checkboxes: overhead world label, squad bar and lists, character panels, other windows, tooltips, right-click menu, notices and log, and dialogue and speech bubbles.
+- Includes an **Also apply to** checklist of squadmates so you can apply the same prefix, suffix, or `{$n}` template (or clear titles) across multiple characters in one click, with `*` markers and hover tooltips showing who already has a title.
+- Stores formatting per save file keyed by each character's persistent lasting identifier. Underlying character names are never modified, so plastic-surgeon renames automatically update `{$n}` and uninstalling the mod cleanly restores original names.
+
+## Installing
+
+1. Download the release zip from [Releases](https://github.com/teppuM/meitou-unintrusive-character-titles/releases) (or subscribe on the Steam Workshop).
+2. Extract the `Unintrusive Character Titles` folder into your Kenshi `mods` folder so `mods/Unintrusive Character Titles/Unintrusive Character Titles.mod` exists.
+3. Enable `Unintrusive Character Titles.mod` in MeitouClient's mod list.
+
+## Building from source
+
+Requires the .NET 11 SDK and an official MeitouClient 0.27.0 (or newer) release folder:
+
+```bash
+dotnet build src/UnintrusiveCharacterTitles.csproj -c Release -p:MeitouBin=/path/to/Meitou-0.27.0-win-x64/
+```
+
+## License
+
+Public domain ([The Unlicense](LICENSE)). Fork, modify, or redistribute freely.
