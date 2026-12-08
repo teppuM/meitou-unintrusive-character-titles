@@ -21,6 +21,19 @@ public sealed class TitlesMod : IMod
         context.Log("Unintrusive Character Titles loaded.");
     }
 
+    /// <summary>
+    /// Mod-to-mod entry point for optional dependents (such as Dynamic Names) to assign a display title
+    /// to any live character without mutating its base name.
+    /// </summary>
+    public bool SetCharacterTitle(World world, CharacterId id, string prefix, string suffix) =>
+        world.SystemOf<TitlesSystem>() is { } sys && sys.SetTitleForMod(world, id, prefix, suffix);
+
+    /// <summary>
+    /// Publishes any pending title changes made via <see cref="SetCharacterTitle"/> on this tick.
+    /// </summary>
+    public void FlushTitles(World world) =>
+        world.SystemOf<TitlesSystem>()?.FlushIfDirty(world);
+
     static string RunConsole(ConsoleCommandContext cmd, ModContext context)
     {
         string raw = string.Join(' ', cmd.Arguments).Trim();

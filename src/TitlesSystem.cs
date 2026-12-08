@@ -106,6 +106,40 @@ public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWor
         }
     }
 
+    /// <summary>
+    /// Mod-to-mod API: sets or clears a display title rule for any live character (player or NPC).
+    /// </summary>
+    public bool SetTitleForMod(World world, CharacterId id, string prefix, string suffix, string replace = "", TitlePlaces places = TitlePlaces.All)
+    {
+        if (id.IsNone || !world.Characters.TryResolveNext(id, out int slot)) return false;
+        if (world.Characters.Cold(slot) is null) return false;
+
+        ulong lid = world.LastingIds.GetOrGive(id).Value;
+        if (lid == 0) return false;
+
+        var cleaned = TitleRule.Clean(prefix, suffix, replace, places);
+        if (cleaned.IsEmpty || cleaned.Places == TitlePlaces.None)
+        {
+            if (_rules.Remove(lid)) _dirty = true;
+            return true;
+        }
+
+        if (!_rules.TryGetValue(lid, out var existing) || existing != cleaned)
+        {
+            _rules[lid] = cleaned;
+            _dirty = true;
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// Publishes an updated snapshot immediately if any rule was modified since the last publish.
+    /// </summary>
+    public void FlushIfDirty(World world)
+    {
+        if (_dirty) Publish(world);
+    }
+
     static IEnumerable<Squad> PlayerSquads(World world)
     {
         int playerFaction = world.Player.Faction;
