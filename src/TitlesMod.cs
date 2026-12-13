@@ -13,6 +13,11 @@ public sealed class TitlesMod : IMod
     {
         context.AddSystem(TitlesSystem.ModId, _ => new TitlesSystem(), SystemAnchor.End);
         context.AddUi(new TitlesUi(context));
+        TitlesNetwork.Register(context);
+        context.AddFrame(frame =>
+        {
+            if (TitlesSystem.Current is null) TitlesNetwork.SyncFromSnapshot(frame.Snapshot);
+        });
         context.AddConsoleCommand(
             "titles",
             "titles [open|close|list|set <name> <prefix>|<suffix>|<replace>|clear <name>]",

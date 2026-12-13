@@ -13,7 +13,7 @@ public sealed record SetTitlesCommand(IReadOnlyList<ulong> LastingIds, TitleRule
 
 public sealed record MemberView(ulong LastingId, CharacterId CharacterId, string RegularName, int SquadId);
 
-public sealed record SquadRosterView(int SquadId, string Name, IReadOnlyList<MemberView> Members);
+public sealed record SquadRosterView(int SquadId, string Name, IReadOnlyList<MemberView> Members, int FactionIndex = -1);
 
 public sealed record TitlesSnapshot(
     long Revision,
@@ -32,7 +32,7 @@ public sealed record TitlesSnapshot(
 /// Deterministic simulation system storing per-character title rules in save data and publishing
 /// an immutable snapshot for the user interface and display-text hook.
 /// </summary>
-public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWorldReady
+public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWorldReady, ISnapshotSource
 {
     public const string ModId = "unintrusive-character-titles";
     public const int SaveFormatVersion = 1;
@@ -42,7 +42,12 @@ public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWor
     long _rosterFingerprint;
     bool _dirty = true;
 
+    public static TitlesSystem? Current { get; private set; }
     public static volatile TitlesSnapshot View = TitlesSnapshot.Empty;
+
+    public TitlesSystem() => Current = this;
+
+    object? ISnapshotSource.Publish(World world) => View;
 
     public void Ready(World world, bool loaded)
     {
@@ -64,21 +69,21 @@ public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWor
                 : null;
             bool clear = cleaned is null || cleaned.IsEmpty || cleaned.Places == TitlePlaces.None;
 
+            if (MpBridge.TrySeatOf(world, cmd) is not { } seat) continue;
+
             foreach (ulong lid in cmd.LastingIds)
             {
                 if (lid == 0) continue;
+
+                // Only allow modifying rules on characters controlled by the sending player's seat.
+                var cid = world.LastingIds.Find(new LastingId(lid));
+                if (!MpBridge.MayControlCharacter(world, seat, cid)) continue;
 
                 if (clear)
                 {
                     if (_rules.Remove(lid)) changed = true;
                     continue;
                 }
-
-                // Only allow setting rules on characters owned by the player faction.
-                var cid = world.LastingIds.Find(new LastingId(lid));
-                if (cid.IsNone || !world.Characters.TryResolveNext(cid, out int slot)) continue;
-                var cold = world.Characters.Cold(slot);
-                if (cold is null || cold.Faction != world.Player.Faction) continue;
 
                 if (!_rules.TryGetValue(lid, out var existing) || existing != cleaned)
                 {
@@ -142,10 +147,9 @@ public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWor
 
     static IEnumerable<Squad> PlayerSquads(World world)
     {
-        int playerFaction = world.Player.Faction;
         foreach (var sq in world.Squads.All)
         {
-            if (sq.Dead || sq.Uncounted || sq.Faction != playerFaction) continue;
+            if (sq.Dead || sq.Uncounted || !MpBridge.IsHumanFaction(world, sq.Faction)) continue;
             if (sq.Members.Count == 0 || sq.Name == SquadManagement.DeadSquadName) continue;
             yield return sq;
         }
@@ -153,7 +157,6 @@ public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWor
 
     void EnsurePlayerLastingIds(World world)
     {
-        int playerFaction = world.Player.Faction;
         var table = world.Characters;
         foreach (var squad in PlayerSquads(world))
         {
@@ -161,7 +164,7 @@ public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWor
             {
                 if (!table.TryResolveNext(cid, out int slot)) continue;
                 var cold = table.Cold(slot);
-                if (cold is null || cold.Faction != playerFaction) continue;
+                if (cold is null || cold.Faction != squad.Faction) continue;
                 if (cold.LastingId.IsNone)
                     world.LastingIds.GetOrGive(cid);
             }
@@ -220,7 +223,6 @@ public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWor
         _rosterFingerprint = ComputeRosterFingerprint(world);
 
         var table = world.Characters;
-        int playerFaction = world.Player.Faction;
         var squads = new List<SquadRosterView>();
         foreach (var sq in PlayerSquads(world))
         {
@@ -229,11 +231,11 @@ public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWor
             {
                 if (!table.TryResolveNext(cid, out int slot)) continue;
                 var cold = table.Cold(slot);
-                if (cold is null || cold.Faction != playerFaction) continue;
+                if (cold is null || cold.Faction != sq.Faction) continue;
                 ulong lid = cold.LastingId.IsNone ? world.LastingIds.GetOrGive(cid).Value : cold.LastingId.Value;
                 members.Add(new MemberView(lid, cid, cold.Name, sq.Id));
             }
-            squads.Add(new SquadRosterView(sq.Id, sq.Name, members));
+            squads.Add(new SquadRosterView(sq.Id, sq.Name, members, sq.Faction));
         }
 
         var rulesCopy = _rules.Count == 0
