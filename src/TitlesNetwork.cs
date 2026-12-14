@@ -32,11 +32,14 @@ static class TitlesNetwork
 
     public static void SyncFromSnapshot(WorldSnapshot snapshot)
     {
+        // Only overwrite TitlesSystem.View from network extras when the snapshot actually carries a replicated extra (different from local host View).
         int viewerFaction = MpBridge.ViewerFaction(snapshot);
+        bool freeClans = MpBridge.IsFreeClans(snapshot);
         if (snapshot.Extra<TitlesSnapshot>() is { } extra)
         {
+            if (ReferenceEquals(extra, TitlesSystem.View)) return;
             if (ReferenceEquals(extra, s_lastExtraRef) && viewerFaction == s_lastViewerFaction) return;
-            ApplyReplicaView(extra, viewerFaction);
+            ApplyReplicaView(extra, viewerFaction, freeClans);
             s_lastExtraRef = extra;
             s_lastViewerFaction = viewerFaction;
             return;
@@ -50,7 +53,7 @@ static class TitlesNetwork
         {
             using var ms = new MemoryStream(payload, writable: false);
             using var br = new BinaryReader(ms);
-            ApplyReplicaView(ReadView(br), viewerFaction);
+            ApplyReplicaView(ReadView(br), viewerFaction, freeClans);
             s_lastPayload = payload;
             s_lastViewerFaction = viewerFaction;
         }
@@ -60,9 +63,9 @@ static class TitlesNetwork
         }
     }
 
-    static void ApplyReplicaView(TitlesSnapshot full, int viewerFaction)
+    static void ApplyReplicaView(TitlesSnapshot full, int viewerFaction, bool freeClans)
     {
-        if (viewerFaction >= 0)
+        if (freeClans && viewerFaction >= 0)
         {
             var ownSquads = full.Squads.Where(s => s.FactionIndex < 0 || s.FactionIndex == viewerFaction).ToArray();
             full = full with { Squads = ownSquads };

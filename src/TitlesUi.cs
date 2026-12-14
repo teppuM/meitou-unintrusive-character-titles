@@ -46,9 +46,17 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
     static string s_status = "";
 
     long _lastRefreshedRevision = -1;
+    long _embeddedStamp;
+    long _overlayStamp;
     Action? _refreshText;
 
     public static bool IsOpen => s_open;
+
+    public static void Toggle()
+    {
+        if (s_open) Close();
+        else Open();
+    }
 
     public static void Open(int? preferSquadId = null, ulong? preferLastingId = null)
     {
@@ -204,6 +212,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         RefreshTextIfNeeded();
         if (!s_open) return null;
 
+        _embeddedStamp = _overlayStamp + 1;
         var view = TitlesSystem.View;
         EnsureValidSelection(view);
 
@@ -224,10 +233,12 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
 
     UiNode BuildWindow(UiFrameContext frame, Keys keys)
     {
+        _overlayStamp++;
         RefreshTextIfNeeded();
 
-        // When the Squads/Overview screen is open, the editor renders embedded inside SquadsPanel.
-        if (!s_open || modContext.Interface.IsOpen(ModScreen.Overview))
+        // When Faithful UI's SquadsPanel is actively drawing the embedded editor, do not draw a duplicate overlay popup.
+        // In MeitouUI (which has no SquadsPanel anchor), the floating overlay popup renders even when Overview is open.
+        if (!s_open || _embeddedStamp >= _overlayStamp)
             return new UiNode(keys.Node("root")) { Visible = false };
 
         var view = TitlesSystem.View;
@@ -852,7 +863,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
             var targets = CollectTargets(view);
             if (targets.Count == 0) return;
             var rule = TitleRule.Clean(s_prefix, s_suffix, s_replace, s_places);
-            modContext.Enqueue(new SetTitlesCommand(targets, rule) { Tick = 0 });
+            modContext.Enqueue(new SetTitlesCommand(targets, rule) { Tick = modContext.Tick });
             s_status = rule.IsEmpty || rule.Places == TitlePlaces.None
                 ? $"Cleared title for {targets.Count} {(targets.Count == 1 ? "character" : "characters")}."
                 : $"Applied to {targets.Count} {(targets.Count == 1 ? "character" : "characters")}.";
@@ -866,7 +877,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
             s_suffix = "";
             s_replace = "";
             s_places = TitlePlaces.All;
-            modContext.Enqueue(new SetTitlesCommand(targets, null) { Tick = 0 });
+            modContext.Enqueue(new SetTitlesCommand(targets, null) { Tick = modContext.Tick });
             s_status = $"Cleared title for {targets.Count} {(targets.Count == 1 ? "character" : "characters")}.";
         }
     }

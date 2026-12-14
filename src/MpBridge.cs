@@ -27,6 +27,7 @@ static class MpBridge
     static readonly MethodInfo? s_rolesMayControl;
     static readonly PropertyInfo? s_snapViewer;
     static readonly PropertyInfo? s_viewerFaction;
+    static readonly PropertyInfo? s_viewerMode;
     static readonly PropertyInfo? s_snapModExtras;
     static readonly PropertyInfo? s_blobKey;
     static readonly PropertyInfo? s_blobPayload;
@@ -64,6 +65,7 @@ static class MpBridge
 
         s_snapViewer = typeof(WorldSnapshot).GetProperty("Viewer");
         s_viewerFaction = s_snapViewer?.PropertyType.GetProperty("Faction");
+        s_viewerMode = s_snapViewer?.PropertyType.GetProperty("Mode");
         s_snapModExtras = typeof(WorldSnapshot).GetProperty("ModExtras");
         var blobType = sim.GetType("Meitou.Simulation.Network.ModExtraBlob");
         if (blobType is not null)
@@ -78,8 +80,9 @@ static class MpBridge
 
     public static bool IsHumanFaction(World world, int factionIndex)
     {
-        if (!s_available) return factionIndex == world.Player.Faction;
         if (factionIndex < 0) return false;
+        if (factionIndex == world.Player.Faction) return true;
+        if (!s_available) return false;
         var roster = s_worldPlayers!.GetValue(world);
         if (roster is null) return false;
         var pf = s_rosterOf!.Invoke(roster, [factionIndex]);
@@ -119,6 +122,58 @@ static class MpBridge
         if (!s_available || s_snapViewer is null || s_viewerFaction is null) return -1;
         var viewer = s_snapViewer.GetValue(snapshot);
         return viewer is null ? -1 : (int)s_viewerFaction.GetValue(viewer)!;
+    }
+
+    /// <summary>
+    /// True when the snapshot is from a Free Clans session (PlayerMode == 1); false in single-player or Shared Co-op.
+    /// </summary>
+    public static bool IsFreeClans(WorldSnapshot snapshot)
+    {
+        if (!s_available || s_snapViewer is null || s_viewerMode is null) return false;
+        var viewer = s_snapViewer.GetValue(snapshot);
+        return viewer is not null && Convert.ToInt32(s_viewerMode.GetValue(viewer)) != 0;
+    }
+
+    /// <summary>
+    /// Registers a Command Dock navigation button in MeitouUI (0.27.1+, ModApi 7+) via reflection so the mod stays compiled against 0.27.0.
+    /// </summary>
+    public static bool TryRegisterMeitouNavButton(ModContext context, string id, string label, Func<bool> isActive, Action onClick, string tooltip)
+    {
+        try
+        {
+            var uiProp = typeof(ModContext).GetProperty("MeitouUi", BindingFlags.Public | BindingFlags.Instance);
+            var meitouUi = uiProp?.GetValue(context);
+            if (meitouUi is null) return false;
+
+            var addNav = meitouUi.GetType().GetMethod("AddNavButton", BindingFlags.Public | BindingFlags.Instance);
+            if (addNav is null) return false;
+
+            var pars = addNav.GetParameters();
+            if (pars.Length < 4) return false;
+
+            var ctxType = pars[2].ParameterType.GetGenericArguments()[0];
+            var p1 = System.Linq.Expressions.Expression.Parameter(ctxType, "_");
+            var activeDel = System.Linq.Expressions.Expression.Lambda(
+                pars[2].ParameterType,
+                System.Linq.Expressions.Expression.Invoke(System.Linq.Expressions.Expression.Constant(isActive)),
+                p1).Compile();
+
+            var p2 = System.Linq.Expressions.Expression.Parameter(ctxType, "_");
+            var clickDel = System.Linq.Expressions.Expression.Lambda(
+                pars[3].ParameterType,
+                System.Linq.Expressions.Expression.Invoke(System.Linq.Expressions.Expression.Constant(onClick)),
+                p2).Compile();
+
+            object?[] args = pars.Length >= 5
+                ? [id, label, activeDel, clickDel, tooltip]
+                : [id, label, activeDel, clickDel];
+            addNav.Invoke(meitouUi, args);
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     public static byte[]? FindModExtraPayload(WorldSnapshot snapshot, string key)

@@ -14,9 +14,19 @@ public sealed class TitlesMod : IMod
         context.AddSystem(TitlesSystem.ModId, _ => new TitlesSystem(), SystemAnchor.End);
         context.AddUi(new TitlesUi(context));
         TitlesNetwork.Register(context);
+        if (MpBridge.TryRegisterMeitouNavButton(
+                context,
+                "titles",
+                "TITLES",
+                () => TitlesUi.IsOpen,
+                TitlesUi.Toggle,
+                "Set display-only prefixes, suffixes, or replacement titles for your characters"))
+        {
+            context.Log("MeitouUI TITLES navigation button registered.");
+        }
         context.AddFrame(frame =>
         {
-            if (TitlesSystem.Current is null) TitlesNetwork.SyncFromSnapshot(frame.Snapshot);
+            TitlesNetwork.SyncFromSnapshot(frame.Snapshot);
         });
         context.AddConsoleCommand(
             "titles",
