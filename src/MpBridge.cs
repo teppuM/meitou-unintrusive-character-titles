@@ -135,9 +135,10 @@ static class MpBridge
     }
 
     /// <summary>
-    /// Registers a Command Dock navigation button in MeitouUI (0.27.1+, ModApi 7+) via reflection so the mod stays compiled against 0.27.0.
+    /// Registers a clickable utility pill above the MeitouUI Command Dock (0.27.1+, ModApi 7+) via reflection so the mod stays compiled against
+    /// stable 0.27.0. Uses <c>AddUtilityPill</c> (actively rendered by <c>HudComposer.DrawUtilityPills</c>).
     /// </summary>
-    public static bool TryRegisterMeitouNavButton(ModContext context, string id, string label, Func<bool> isActive, Action onClick, string tooltip)
+    public static bool TryRegisterMeitouUtilityPill(ModContext context, string id, int order, string label, Func<bool> isActive, Action onClick, string tooltip)
     {
         try
         {
@@ -145,29 +146,43 @@ static class MpBridge
             var meitouUi = uiProp?.GetValue(context);
             if (meitouUi is null) return false;
 
-            var addNav = meitouUi.GetType().GetMethod("AddNavButton", BindingFlags.Public | BindingFlags.Instance);
-            if (addNav is null) return false;
+            var addPill = meitouUi.GetType().GetMethod("AddUtilityPill", BindingFlags.Public | BindingFlags.Instance);
+            if (addPill is null) return false;
 
-            var pars = addNav.GetParameters();
-            if (pars.Length < 4) return false;
+            var pars = addPill.GetParameters();
+            if (pars.Length < 3) return false;
 
-            var ctxType = pars[2].ParameterType.GetGenericArguments()[0];
-            var p1 = System.Linq.Expressions.Expression.Parameter(ctxType, "_");
-            var activeDel = System.Linq.Expressions.Expression.Lambda(
-                pars[2].ParameterType,
-                System.Linq.Expressions.Expression.Invoke(System.Linq.Expressions.Expression.Constant(isActive)),
-                p1).Compile();
+            var delType = pars[2].ParameterType;
+            var genArgs = delType.GetGenericArguments();
+            if (genArgs.Length != 3) return false;
 
-            var p2 = System.Linq.Expressions.Expression.Parameter(ctxType, "_");
-            var clickDel = System.Linq.Expressions.Expression.Lambda(
-                pars[3].ParameterType,
-                System.Linq.Expressions.Expression.Invoke(System.Linq.Expressions.Expression.Constant(onClick)),
-                p2).Compile();
+            var ctxType = genArgs[0];
+            var canvasType = genArgs[1];
+            var rectType = genArgs[2];
+            var btnMethod = canvasType.GetMethod("Button", BindingFlags.Public | BindingFlags.Instance);
+            if (btnMethod is null) return false;
 
-            object?[] args = pars.Length >= 5
-                ? [id, label, activeDel, clickDel, tooltip]
-                : [id, label, activeDel, clickDel];
-            addNav.Invoke(meitouUi, args);
+            var pCtx = System.Linq.Expressions.Expression.Parameter(ctxType, "ctx");
+            var pCanvas = System.Linq.Expressions.Expression.Parameter(canvasType, "ui");
+            var pRect = System.Linq.Expressions.Expression.Parameter(rectType, "rect");
+
+            var callActive = System.Linq.Expressions.Expression.Invoke(System.Linq.Expressions.Expression.Constant(isActive));
+            var callBtn = System.Linq.Expressions.Expression.Call(
+                pCanvas,
+                btnMethod,
+                System.Linq.Expressions.Expression.Constant(id),
+                pRect,
+                System.Linq.Expressions.Expression.Constant(label),
+                callActive,
+                System.Linq.Expressions.Expression.Constant(false),
+                System.Linq.Expressions.Expression.Constant(false),
+                System.Linq.Expressions.Expression.Constant(tooltip, typeof(string)));
+            var callClick = System.Linq.Expressions.Expression.IfThen(
+                callBtn,
+                System.Linq.Expressions.Expression.Invoke(System.Linq.Expressions.Expression.Constant(onClick)));
+
+            var del = System.Linq.Expressions.Expression.Lambda(delType, callClick, pCtx, pCanvas, pRect).Compile();
+            addPill.Invoke(meitouUi, [id, order, del]);
             return true;
         }
         catch
