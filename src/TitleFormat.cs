@@ -18,6 +18,11 @@ public enum TitlePlaces : ushort
     Notice = 1 << 6,
     Dialogue = 1 << 7,
     All = Label | Squad | Panel | Window | Tooltip | Menu | Notice | Dialogue,
+    /// <summary>
+    /// Per-character flag: when set, external job title mods (such as Fiefdom) hide their job title on this character so only this rule shows.
+    /// </summary>
+    IgnoreExternalTitles = 1 << 8,
+    ValidMask = All | IgnoreExternalTitles,
 }
 
 /// <summary>
@@ -32,12 +37,16 @@ public sealed record TitleRule(string Prefix, string Suffix, string Replace, Tit
 
     public bool IsEmpty => Prefix.Length == 0 && Suffix.Length == 0 && Replace.Length == 0;
 
+    public bool IgnoresExternalTitles => (Places & TitlePlaces.IgnoreExternalTitles) != 0;
+
+    public bool HasEffect => (!IsEmpty && (Places & TitlePlaces.All) != TitlePlaces.None) || IgnoresExternalTitles;
+
     public static TitleRule Clean(string? prefix, string? suffix, string? replace, TitlePlaces places) =>
         new(
             Clamp(prefix),
             Clamp(suffix),
             Clamp(replace),
-            places & TitlePlaces.All);
+            places & TitlePlaces.ValidMask);
 
     static string Clamp(string? value)
     {
@@ -56,7 +65,7 @@ public sealed record TitleRule(string Prefix, string Suffix, string Replace, Tit
         ShownPlace.Menu => (Places & TitlePlaces.Menu) != 0,
         ShownPlace.Notice => (Places & TitlePlaces.Notice) != 0,
         ShownPlace.Dialogue => (Places & TitlePlaces.Dialogue) != 0,
-        ShownPlace.Unknown => Places == TitlePlaces.All,
+        ShownPlace.Unknown => (Places & TitlePlaces.All) == TitlePlaces.All,
         _ => false,
     };
 
@@ -66,7 +75,29 @@ public sealed record TitleRule(string Prefix, string Suffix, string Replace, Tit
         if (Replace.Length > 0)
             return Replace.Replace(NameToken, regularName, StringComparison.OrdinalIgnoreCase);
 
-        return string.Concat(Prefix, regularName, Suffix);
+        string pre = Prefix.Length > 0 && AlreadyStartsWithTitle(regularName, Prefix) ? "" : Prefix;
+        string suf = Suffix.Length > 0 && AlreadyEndsWithTitle(regularName, Suffix) ? "" : Suffix;
+        return pre.Length == 0 && suf.Length == 0 ? regularName : string.Concat(pre, regularName, suf);
+    }
+
+    static bool IsBoundaryChar(char c) => char.IsWhiteSpace(c) || c is '-' or '\'' or ',' or '.' or ':' or ';';
+
+    static bool AlreadyStartsWithTitle(string name, string prefix)
+    {
+        var token = prefix.AsSpan().Trim();
+        if (token.IsEmpty) return false;
+        var span = name.AsSpan().TrimStart();
+        if (span.Length < token.Length || !span.StartsWith(token, StringComparison.OrdinalIgnoreCase)) return false;
+        return span.Length == token.Length || IsBoundaryChar(span[token.Length]);
+    }
+
+    static bool AlreadyEndsWithTitle(string name, string suffix)
+    {
+        var token = suffix.AsSpan().Trim();
+        if (token.IsEmpty) return false;
+        var span = name.AsSpan().TrimEnd();
+        if (span.Length < token.Length || !span.EndsWith(token, StringComparison.OrdinalIgnoreCase)) return false;
+        return span.Length == token.Length || IsBoundaryChar(span[span.Length - token.Length - 1]);
     }
 
     public static readonly (TitlePlaces Flag, string ShortLabel, string Description)[] AllPlaces =

@@ -67,7 +67,7 @@ public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWor
             var cleaned = cmd.Rule is { } r
                 ? TitleRule.Clean(r.Prefix, r.Suffix, r.Replace, r.Places)
                 : null;
-            bool clear = cleaned is null || cleaned.IsEmpty || cleaned.Places == TitlePlaces.None;
+            bool clear = cleaned is null || !cleaned.HasEffect;
 
             if (MpBridge.TrySeatOf(world, cmd) is not { } seat) continue;
 
@@ -147,11 +147,22 @@ public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWor
 
     static IEnumerable<Squad> PlayerSquads(World world)
     {
+        // Active player squads first, followed by uncounted human-faction town squads (e.g. Fiefdom settlers/guards) so residents can be edited too.
+        List<Squad>? townSquads = null;
         foreach (var sq in world.Squads.All)
         {
-            if (sq.Dead || sq.Uncounted || !MpBridge.IsHumanFaction(world, sq.Faction)) continue;
+            if (sq.Dead || !MpBridge.IsHumanFaction(world, sq.Faction)) continue;
             if (sq.Members.Count == 0 || sq.Name == SquadManagement.DeadSquadName) continue;
+            if (sq.Uncounted)
+            {
+                (townSquads ??= []).Add(sq);
+                continue;
+            }
             yield return sq;
+        }
+        if (townSquads is not null)
+        {
+            foreach (var sq in townSquads) yield return sq;
         }
     }
 
@@ -235,7 +246,8 @@ public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWor
                 ulong lid = cold.LastingId.IsNone ? world.LastingIds.GetOrGive(cid).Value : cold.LastingId.Value;
                 members.Add(new MemberView(lid, cid, cold.Name, sq.Id));
             }
-            squads.Add(new SquadRosterView(sq.Id, sq.Name, members, sq.Faction));
+            string label = sq.Uncounted ? $"[Town] {sq.Name}" : sq.Name;
+            squads.Add(new SquadRosterView(sq.Id, label, members, sq.Faction));
         }
 
         var rulesCopy = _rules.Count == 0
@@ -277,7 +289,7 @@ public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWor
             string replace = r.ReadString();
             var places = (TitlePlaces)r.ReadUInt16();
             var rule = TitleRule.Clean(prefix, suffix, replace, places);
-            if (lid != 0 && !rule.IsEmpty && rule.Places != TitlePlaces.None)
+            if (lid != 0 && rule.HasEffect)
                 _rules[lid] = rule;
         }
         _dirty = true;

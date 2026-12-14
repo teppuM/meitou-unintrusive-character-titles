@@ -38,6 +38,26 @@ public sealed class TitlesMod : IMod
     }
 
     /// <summary>
+    /// Mod-to-mod entry point for external title mods (such as Fiefdom) to check whether this character has opted to suppress external job titles.
+    /// Thread-safe and zero-allocation; works in both single-player and multiplayer replicas.
+    /// </summary>
+    public static bool ShouldSuppressExternalTitle(ulong lastingId) =>
+        lastingId != 0
+        && TitlesSystem.View.Rules.TryGetValue(lastingId, out var rule)
+        && rule.IgnoresExternalTitles;
+
+    /// <summary>
+    /// Mod-to-mod entry point allowing other mods (such as Fiefdom) to open the Unintrusive Character Titles editor focused directly on one
+    /// character by lasting id. Returns true when the character was found and the editor opened.
+    /// </summary>
+    public static bool OpenEditorForCharacter(ulong lastingId) => TitlesUi.OpenForCharacter(lastingId);
+
+    /// <summary>
+    /// Overload accepting a live <see cref="CharacterId"/> directly.
+    /// </summary>
+    public static bool OpenEditorForCharacterId(CharacterId characterId) => TitlesUi.OpenForCharacter(characterId);
+
+    /// <summary>
     /// Mod-to-mod entry point for optional dependents (such as Dynamic Names) to assign a display title
     /// to any live character without mutating its base name.
     /// </summary>

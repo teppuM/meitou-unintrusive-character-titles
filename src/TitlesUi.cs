@@ -58,6 +58,49 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         else Open();
     }
 
+    /// <summary>
+    /// Opens the editor focused directly on the character with <paramref name="lastingId"/> (across active and town squads).
+    /// Returns false if that character is not present in the current view.
+    /// </summary>
+    public static bool OpenForCharacter(ulong lastingId)
+    {
+        if (lastingId == 0) return false;
+        var view = TitlesSystem.View;
+        foreach (var sq in view.Squads)
+        {
+            foreach (var m in sq.Members)
+            {
+                if (m.LastingId == lastingId)
+                {
+                    Open(sq.SquadId, lastingId);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Opens the editor focused directly on the character with <paramref name="characterId"/> (across active and town squads).
+    /// </summary>
+    public static bool OpenForCharacter(CharacterId characterId)
+    {
+        if (characterId.IsNone) return false;
+        var view = TitlesSystem.View;
+        foreach (var sq in view.Squads)
+        {
+            foreach (var m in sq.Members)
+            {
+                if (m.CharacterId == characterId)
+                {
+                    Open(sq.SquadId, m.LastingId);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public static void Open(int? preferSquadId = null, ulong? preferLastingId = null)
     {
         var view = TitlesSystem.View;
@@ -578,7 +621,20 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
                 Argument = "place:" + ((int)flag).ToString(CultureInfo.InvariantCulture),
             });
         }
-        y += 102f;
+        y += 98f;
+
+        // Per-character option to suppress external town job titles (e.g. Fiefdom)
+        bool ignoreExt = (s_places & TitlePlaces.IgnoreExternalTitles) != 0;
+        card.Children.Add(new UiNode(keys.Node("ignore-external"), UiNodeKind.Button)
+        {
+            Placement = P(innerW, 22f, pad, y),
+            Style = ignoreExt ? keys.CheckOn : keys.CheckOff,
+            Text = ignoreExt ? "[X] Ignore town job titles (this character only)" : "[ ] Ignore town job titles (this character only)",
+            Tooltip = "When checked, Fiefdom job titles are hidden on this character so only this title shows",
+            Action = keys.Do,
+            Argument = "ignore-external:toggle",
+        });
+        y += 26f;
 
         // "Also apply to:" squadmate checkboxes (paged 2-column grid so every squadmate is reachable)
         var others = squad.Members.Where(m => m.LastingId != member.LastingId).ToList();
@@ -814,13 +870,19 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         }
         if (argument == "places:all")
         {
-            s_places = TitlePlaces.All;
+            s_places = TitlePlaces.All | (s_places & TitlePlaces.IgnoreExternalTitles);
             s_status = "";
             return;
         }
         if (argument == "places:none")
         {
-            s_places = TitlePlaces.None;
+            s_places = s_places & TitlePlaces.IgnoreExternalTitles;
+            s_status = "";
+            return;
+        }
+        if (argument == "ignore-external:toggle")
+        {
+            s_places ^= TitlePlaces.IgnoreExternalTitles;
             s_status = "";
             return;
         }
@@ -864,7 +926,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
             if (targets.Count == 0) return;
             var rule = TitleRule.Clean(s_prefix, s_suffix, s_replace, s_places);
             modContext.Enqueue(new SetTitlesCommand(targets, rule) { Tick = modContext.Tick });
-            s_status = rule.IsEmpty || rule.Places == TitlePlaces.None
+            s_status = !rule.HasEffect
                 ? $"Cleared title for {targets.Count} {(targets.Count == 1 ? "character" : "characters")}."
                 : $"Applied to {targets.Count} {(targets.Count == 1 ? "character" : "characters")}.";
             return;
