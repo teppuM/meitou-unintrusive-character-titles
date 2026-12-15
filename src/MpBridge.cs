@@ -135,6 +135,61 @@ static class MpBridge
     }
 
     /// <summary>
+    /// Registers a button in the MeitouUI Overview tab toolbar (PR #2555+) via reflection so the mod stays compiled against stable 0.27.0.
+    /// <paramref name="tabValue"/> matches <c>MeitouOverviewTab</c> (<c>4</c> = <c>Squads</c>).
+    /// </summary>
+    public static bool TryRegisterMeitouOverviewTabButton(ModContext context, int tabValue, string id, string label, Func<bool> isActive, Action onClick, string tooltip, int order = 0)
+    {
+        try
+        {
+            var uiProp = typeof(ModContext).GetProperty("MeitouUi", BindingFlags.Public | BindingFlags.Instance);
+            var meitouUi = uiProp?.GetValue(context);
+            if (meitouUi is null) return false;
+
+            var addBtn = meitouUi.GetType().GetMethod("AddOverviewTabButton", BindingFlags.Public | BindingFlags.Instance);
+            if (addBtn is null) return false;
+
+            var pars = addBtn.GetParameters();
+            if (pars.Length < 5) return false;
+
+            object tabEnum = Enum.ToObject(pars[0].ParameterType, tabValue);
+            var isActiveType = pars[3].ParameterType;
+            var onClickType = pars[4].ParameterType;
+            var ctxType = onClickType.GetGenericArguments()[0];
+
+            var pCtx1 = System.Linq.Expressions.Expression.Parameter(ctxType, "ctx");
+            var activeDel = System.Linq.Expressions.Expression.Lambda(
+                isActiveType,
+                System.Linq.Expressions.Expression.Invoke(System.Linq.Expressions.Expression.Constant(isActive)),
+                pCtx1).Compile();
+
+            var pCtx2 = System.Linq.Expressions.Expression.Parameter(ctxType, "ctx");
+            var clickDel = System.Linq.Expressions.Expression.Lambda(
+                onClickType,
+                System.Linq.Expressions.Expression.Invoke(System.Linq.Expressions.Expression.Constant(onClick)),
+                pCtx2).Compile();
+
+            object?[] invokeArgs = new object?[pars.Length];
+            invokeArgs[0] = tabEnum;
+            invokeArgs[1] = id;
+            invokeArgs[2] = label;
+            invokeArgs[3] = activeDel;
+            invokeArgs[4] = clickDel;
+            if (pars.Length > 5) invokeArgs[5] = tooltip;
+            if (pars.Length > 6) invokeArgs[6] = order;
+            for (int i = 7; i < pars.Length; i++)
+                invokeArgs[i] = pars[i].HasDefaultValue ? pars[i].DefaultValue : null;
+
+            addBtn.Invoke(meitouUi, invokeArgs);
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
     /// Registers a clickable utility pill above the MeitouUI Command Dock (0.27.1+, ModApi 7+) via reflection so the mod stays compiled against
     /// stable 0.27.0. Uses <c>AddUtilityPill</c> (actively rendered by <c>HudComposer.DrawUtilityPills</c>).
     /// </summary>
