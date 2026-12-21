@@ -80,7 +80,7 @@ public sealed record TitleRule(string Prefix, string Suffix, string Replace, Tit
         return pre.Length == 0 && suf.Length == 0 ? regularName : string.Concat(pre, regularName, suf);
     }
 
-    static bool IsBoundaryChar(char c) => char.IsWhiteSpace(c) || c is '-' or '\'' or ',' or '.' or ':' or ';';
+    static bool IsBoundaryChar(char c) => char.IsWhiteSpace(c) || c is '-' or '\'' or ',' or '.' or ':' or ';' or '«' or '»';
 
     static bool AlreadyStartsWithTitle(string name, string prefix)
     {

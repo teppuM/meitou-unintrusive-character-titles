@@ -29,6 +29,7 @@
 
   <ItemGroup>
     <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../locale/**/*.po" Link="locale/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

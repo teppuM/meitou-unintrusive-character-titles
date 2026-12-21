@@ -11,17 +11,19 @@ public sealed class TitlesMod : IMod
 {
     public void Initialize(ModContext context)
     {
+        context.AddTranslations("character_titles");
         context.AddSystem(TitlesSystem.ModId, _ => new TitlesSystem(), SystemAnchor.End);
         context.AddUi(new TitlesUi(context));
         TitlesNetwork.Register(context);
+        string tip = context.Tr("Set display-only prefixes, suffixes, or replacement titles for your characters");
         if (MpBridge.TryRegisterMeitouOverviewTabButton(
                 context,
                 4, // MeitouOverviewTab.Squads
                 "titles",
-                "CHARACTER TITLES",
+                context.Tr("CHARACTER TITLES"),
                 () => TitlesUi.IsOpen,
                 TitlesUi.Toggle,
-                "Set display-only prefixes, suffixes, or replacement titles for your characters",
+                tip,
                 order: 0))
         {
             context.Log("MeitouUI Squads tab CHARACTER TITLES button registered.");
@@ -30,10 +32,10 @@ public sealed class TitlesMod : IMod
                 context,
                 "titles",
                 50,
-                "TITLES",
+                context.Tr("TITLES"),
                 () => TitlesUi.IsOpen,
                 TitlesUi.Toggle,
-                "Set display-only prefixes, suffixes, or replacement titles for your characters"))
+                tip))
         {
             context.Log("MeitouUI TITLES utility pill registered (fallback: overview tab hook unavailable).");
         }

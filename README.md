@@ -11,6 +11,7 @@ Requires MeitouClient 0.27.0 or newer. The original Kenshi ignores this mod.
 - Controls where each character's formatted name appears with eight per-character checkboxes: overhead world label, squad bar and lists, character panels, other windows, tooltips, right-click menu, notices and log, and dialogue and speech bubbles.
 - Includes an **Also apply to** checklist of squadmates so you can apply the same prefix, suffix, or `{$n}` template (or clear titles) across multiple characters in one click, with `*` markers and hover tooltips showing who already has a title.
 - Stores formatting per save file keyed by each character's persistent lasting identifier. Underlying character names are never modified, so plastic-surgeon renames automatically update `{$n}` and uninstalling the mod cleanly restores original names.
+- Translates every button, editor field, scope toggle, and status line into Russian, French, and Spanish (`locale/`).
 
 ## Installing
 

@@ -235,7 +235,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         return rule.Format(ctx.Text);
     }
 
-    static UiNode BuildSquadsTabButton(UiScreenContext ctx, Keys keys)
+    UiNode BuildSquadsTabButton(UiScreenContext ctx, Keys keys)
     {
         float w = Math.Max(110f, ctx.Anchor.Width - 6f);
         float h = Math.Max(22f, ctx.Anchor.Height);
@@ -243,7 +243,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         {
             Placement = new UiPlacement(w, h, 0f, 0f),
             Style = s_open ? keys.ButtonChosen : keys.SquadTabButton,
-            Text = s_open ? "BACK TO SQUADS" : "CHARACTER TITLES",
+            Text = modContext.Tr(s_open ? "BACK TO SQUADS" : "CHARACTER TITLES"),
             Tooltip = "Set display-only prefixes, suffixes, or replacement titles for your characters",
             Action = keys.Do,
             Argument = "toggle",
@@ -311,7 +311,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         return root;
     }
 
-    static UiNode BuildEditorPanel(float pixelW, float pixelH, float left, float top, Keys keys, TitlesSnapshot view, bool embedded)
+    UiNode BuildEditorPanel(float pixelW, float pixelH, float left, float top, Keys keys, TitlesSnapshot view, bool embedded)
     {
         float scale = Math.Clamp(Math.Min(pixelW / 790f, pixelH / 528f), 0.80f, 1.35f);
         float winW = pixelW / scale;
@@ -410,7 +410,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         {
             Placement = P(memberPages > 1 ? leftW - 88f : leftW - 12f, 22f, 8f, 4f),
             Style = keys.Note,
-            Text = memberPages > 1 ? $"MEMBERS ({s_memberPage + 1}/{memberPages})" : "SQUAD MEMBERS (* = titled)",
+            Text = memberPages > 1 ? modContext.Tr("MEMBERS ({1}/{2})", s_memberPage + 1, memberPages) : modContext.Tr("SQUAD MEMBERS (* = titled)"),
         });
         if (memberPages > 1)
         {
@@ -459,7 +459,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
                     Placement = P(leftW - 12f, 26f, 6f, ry),
                     Style = isSel ? keys.RowSelected : keys.RowNormal,
                     Text = caption,
-                    Tooltip = hasRule ? $"Current title: {mRule!.Format(m.RegularName)}" : "",
+                    Tooltip = hasRule ? modContext.Tr("Current title: {1}", mRule!.Format(m.RegularName)) : "",
                     Action = keys.Do,
                     Argument = "member:" + m.LastingId.ToString(CultureInfo.InvariantCulture),
                 });
@@ -491,15 +491,17 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
 
         win.Children.Add(new UiNode(keys.Node("status-lbl"), UiNodeKind.Label)
         {
-            Placement = P(winW - 340f, 30f, 12f, footerY + 2f),
+            Placement = P(winW - 372f, 30f, 12f, footerY + 2f),
             Style = keys.StatusText,
             Text = s_status,
         });
 
-        string clearLabel = targetCount <= 1 ? "Clear title" : $"Clear {targetCount} titles";
+        string clearLabel = targetCount <= 1
+            ? modContext.Tr("Clear title")
+            : modContext.Plural("Clear {1} title", "Clear {1} titles", targetCount, targetCount);
         win.Children.Add(new UiNode(keys.Node("clear-btn"), UiNodeKind.Button)
         {
-            Placement = P(130f, 30f, winW - 318f, footerY + 2f),
+            Placement = P(150f, 30f, winW - 350f, footerY + 2f),
             Style = keys.Button,
             Text = clearLabel,
             Enabled = targetCount > 0,
@@ -507,10 +509,12 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
             Argument = "clear",
         });
 
-        string applyLabel = targetCount <= 1 ? "Apply to 1 character" : $"Apply to {targetCount} characters";
+        string applyLabel = targetCount <= 1
+            ? modContext.Tr("Apply to 1 character")
+            : modContext.Plural("Apply to {1} character", "Apply to {1} characters", targetCount, targetCount);
         win.Children.Add(new UiNode(keys.Node("apply-btn"), UiNodeKind.Button)
         {
-            Placement = P(174f, 30f, winW - 182f, footerY + 2f),
+            Placement = P(186f, 30f, winW - 194f, footerY + 2f),
             Style = keys.ButtonChosen,
             Text = applyLabel,
             Enabled = targetCount > 0,
@@ -521,7 +525,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         return win;
     }
 
-    static void BuildEditorContent(UiNode card, float cardW, float cardH, float scale, Keys keys, TitlesSnapshot view, MemberView member, SquadRosterView squad)
+    void BuildEditorContent(UiNode card, float cardW, float cardH, float scale, Keys keys, TitlesSnapshot view, MemberView member, SquadRosterView squad)
     {
         float Px(float n) => n * scale;
         UiPlacement P(float w, float h, float l = 0f, float t = 0f) => new(Px(w), Px(h), Px(l), Px(t));
@@ -535,7 +539,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         {
             Placement = P(innerW * 0.58f, 22f, pad, y),
             Style = keys.TextBright,
-            Text = $"Editing: {member.RegularName}",
+            Text = modContext.Tr("Editing: {1}", member.RegularName),
         });
         card.Children.Add(new UiNode(keys.Node("editing-hint"), UiNodeKind.Label)
         {
@@ -546,7 +550,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         y += 26f;
 
         // Prefix, Suffix, Replace text boxes
-        const float lblW = 112f;
+        const float lblW = 132f;
         float boxW = innerW - lblW - 4f;
 
         AddInputRow(card, keys, scale, "prefix", "Prefix:", s_prefix, pad, y, lblW, boxW);
@@ -568,7 +572,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         {
             Placement = P(innerW - 120f, 30f, 8f, 0f),
             Style = keys.TextGold,
-            Text = $"Preview: {preview}",
+            Text = modContext.Tr("Preview: {1}", preview),
         });
         prevBox.Children.Add(new UiNode(keys.Node("preview-mode"), UiNodeKind.Label)
         {
@@ -611,12 +615,13 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
             int col = i / 4;
             int row = i % 4;
             bool on = (s_places & flag) != 0;
+            string translatedPlace = modContext.Tr(label);
             card.Children.Add(new UiNode(keys.Node($"place-{(int)flag}"), UiNodeKind.Button)
             {
                 Placement = P(colW, 22f, pad + col * (colW + 6f), y + row * 24f),
                 Style = on ? keys.CheckOn : keys.CheckOff,
-                Text = on ? $"[X] {label}" : $"[ ] {label}",
-                Tooltip = desc,
+                Text = on ? $"[X] {translatedPlace}" : $"[ ] {translatedPlace}",
+                Tooltip = modContext.Tr(desc),
                 Action = keys.Do,
                 Argument = "place:" + ((int)flag).ToString(CultureInfo.InvariantCulture),
             });
@@ -625,12 +630,13 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
 
         // Per-character option to suppress external town job titles (e.g. Fiefdom)
         bool ignoreExt = (s_places & TitlePlaces.IgnoreExternalTitles) != 0;
+        string ignoreCaption = modContext.Tr("Ignore town job titles (this character only)");
         card.Children.Add(new UiNode(keys.Node("ignore-external"), UiNodeKind.Button)
         {
             Placement = P(innerW, 22f, pad, y),
             Style = ignoreExt ? keys.CheckOn : keys.CheckOff,
-            Text = ignoreExt ? "[X] Ignore town job titles (this character only)" : "[ ] Ignore town job titles (this character only)",
-            Tooltip = "When checked, Fiefdom job titles are hidden on this character so only this title shows",
+            Text = ignoreExt ? $"[X] {ignoreCaption}" : $"[ ] {ignoreCaption}",
+            Tooltip = modContext.Tr("When checked, Fiefdom job titles are hidden on this character so only this title shows"),
             Action = keys.Do,
             Argument = "ignore-external:toggle",
         });
@@ -646,8 +652,10 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
 
         int tickedCount = CountValidAlsoApply(squad);
         string alsoHeader = alsoPages > 1
-            ? $"Also apply to ({tickedCount}/{others.Count}, page {s_alsoPage + 1}/{alsoPages}):"
-            : tickedCount > 0 ? $"Also apply to ({squad.Name}, {tickedCount} selected):" : $"Also apply to ({squad.Name}):";
+            ? modContext.Tr("Also apply to ({1}/{2}, page {3}/{4}):", tickedCount, others.Count, s_alsoPage + 1, alsoPages)
+            : tickedCount > 0
+                ? modContext.Tr("Also apply to ({1}, {2} selected):", squad.Name, tickedCount)
+                : modContext.Tr("Also apply to ({1}):", squad.Name);
 
         float alsoBtnReserve = alsoPages > 1 ? 188f : 116f;
         card.Children.Add(new UiNode(keys.Node("also-lbl"), UiNodeKind.Label)
@@ -725,7 +733,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
                     Placement = P(mateColW, 22f, pad + col * (mateColW + 6f), y + row * 24f),
                     Style = ticked ? keys.CheckOn : keys.CheckOff,
                     Text = ticked ? $"[X] {mark}{mate.RegularName}" : $"[ ] {mark}{mate.RegularName}",
-                    Tooltip = hasRule ? $"Current title: {mateRule!.Format(mate.RegularName)}" : "",
+                    Tooltip = hasRule ? modContext.Tr("Current title: {1}", mateRule!.Format(mate.RegularName)) : "",
                     Action = keys.Do,
                     Argument = "also-toggle:" + mate.LastingId.ToString(CultureInfo.InvariantCulture),
                 });
@@ -927,8 +935,8 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
             var rule = TitleRule.Clean(s_prefix, s_suffix, s_replace, s_places);
             modContext.Enqueue(new SetTitlesCommand(targets, rule) { Tick = modContext.Tick });
             s_status = !rule.HasEffect
-                ? $"Cleared title for {targets.Count} {(targets.Count == 1 ? "character" : "characters")}."
-                : $"Applied to {targets.Count} {(targets.Count == 1 ? "character" : "characters")}.";
+                ? modContext.Plural("Cleared title for {1} character.", "Cleared title for {1} characters.", targets.Count, targets.Count)
+                : modContext.Plural("Applied to {1} character.", "Applied to {1} characters.", targets.Count, targets.Count);
             return;
         }
         if (argument == "clear")
@@ -940,7 +948,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
             s_replace = "";
             s_places = TitlePlaces.All;
             modContext.Enqueue(new SetTitlesCommand(targets, null) { Tick = modContext.Tick });
-            s_status = $"Cleared title for {targets.Count} {(targets.Count == 1 ? "character" : "characters")}.";
+            s_status = modContext.Plural("Cleared title for {1} character.", "Cleared title for {1} characters.", targets.Count, targets.Count);
         }
     }
 

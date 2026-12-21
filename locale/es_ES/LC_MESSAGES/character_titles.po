@@ -1,0 +1,169 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es_ES\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "CHARACTER TITLES"
+msgstr "TÍTULOS DE PERSONAJE"
+
+msgid "BACK TO SQUADS"
+msgstr "VOLVER A ESCUADRONES"
+
+msgid "TITLES"
+msgstr "TÍTULOS"
+
+msgid "Set display-only prefixes, suffixes, or replacement titles for your characters"
+msgstr "Configura prefijos, sufijos o títulos de reemplazo (solo visuales) para tus personajes"
+
+msgid "UNINTRUSIVE CHARACTER TITLES"
+msgstr "TÍTULOS DE PERSONAJE"
+
+msgid "MEMBERS ({1}/{2})"
+msgstr "MIEMBROS ({1}/{2})"
+
+msgid "SQUAD MEMBERS (* = titled)"
+msgstr "MIEMBROS (* = con título)"
+
+msgid "Up"
+msgstr "Sub."
+
+msgid "Dn"
+msgstr "Baj."
+
+msgid "No characters in this squad."
+msgstr "No hay personajes en este escuadrón."
+
+msgid "Current title: {1}"
+msgstr "Título actual: {1}"
+
+msgid "Select a player character on the left to edit their title."
+msgstr "Selecciona un personaje a la izquierda para editar su título."
+
+msgid "Clear title"
+msgstr "Borrar título"
+
+msgid "Clear {1} title"
+msgid_plural "Clear {1} titles"
+msgstr[0] "Borrar {1} título"
+msgstr[1] "Borrar {1} títulos"
+
+msgid "Apply to 1 character"
+msgstr "Aplicar a 1 personaje"
+
+msgid "Apply to {1} character"
+msgid_plural "Apply to {1} characters"
+msgstr[0] "Aplicar a {1} personaje"
+msgstr[1] "Aplicar a {1} personajes"
+
+msgid "Editing: {1}"
+msgstr "Editando: {1}"
+
+msgid "Display only; exact spacing kept"
+msgstr "Solo visual; conserva los espacios"
+
+msgid "Prefix:"
+msgstr "Prefijo:"
+
+msgid "Suffix:"
+msgstr "Sufijo:"
+
+msgid "Replace ({$n}):"
+msgstr "Reemplazar ({$n}):"
+
+msgid "Regular name"
+msgstr "Nombre normal"
+
+msgid "Replace template"
+msgstr "Plantilla completa"
+
+msgid "Prefix + Suffix"
+msgstr "Prefijo + Sufijo"
+
+msgid "Preview: {1}"
+msgstr "Vista previa: {1}"
+
+msgid "Show formatted name in:"
+msgstr "Mostrar nombre con título en:"
+
+msgid "All"
+msgstr "Todo"
+
+msgid "None"
+msgstr "Nada"
+
+msgid "Overhead label"
+msgstr "Etiqueta flotante"
+
+msgid "Name floating above the character in the world"
+msgstr "Nombre flotante sobre el personaje en el mundo"
+
+msgid "Squad bar & lists"
+msgstr "Barra y listas de escuadrón"
+
+msgid "Squad bar portraits and the Squads management window"
+msgstr "Retratos de escuadrón y ventana de gestión de escuadrones"
+
+msgid "Character panels"
+msgstr "Paneles de personaje"
+
+msgid "Status panel, inventory, stats, and jobs"
+msgstr "Panel de estado, inventario, estadísticas y tareas"
+
+msgid "Other windows"
+msgstr "Otras ventanas"
+
+msgid "Trade, crafting, faction, and other windows"
+msgstr "Comercio, fabricación, facciones y otras ventanas"
+
+msgid "Tooltips"
+msgstr "Descripciones emergentes"
+
+msgid "Item owner and crafter tooltips"
+msgstr "Descripciones del propietario y creador de objetos"
+
+msgid "Right-click menu"
+msgstr "Menú clic derecho"
+
+msgid "Right-click context menu title"
+msgstr "Título del menú contextual al hacer clic derecho"
+
+msgid "Notices & log"
+msgstr "Avisos y registro"
+
+msgid "Notices, world floaters, and the event log"
+msgstr "Avisos, textos flotantes y registro de eventos"
+
+msgid "Dialogue & speech"
+msgstr "Diálogos y bocadillos"
+
+msgid "Dialogue window, speech bubbles, and dialogue tokens"
+msgstr "Ventana de diálogo, bocadillos de texto y marcadores de diálogo"
+
+msgid "Ignore town job titles (this character only)"
+msgstr "Omitir títulos de oficio del asentamiento (solo este personaje)"
+
+msgid "When checked, Fiefdom job titles are hidden on this character so only this title shows"
+msgstr "Oculta los títulos de oficio de Fiefdom en este personaje para mostrar solo este título"
+
+msgid "Also apply to ({1}/{2}, page {3}/{4}):"
+msgstr "Aplicar también a ({1}/{2}, pág. {3}/{4}):"
+
+msgid "Also apply to ({1}, {2} selected):"
+msgstr "Aplicar también a ({1}, {2} seleccionados):"
+
+msgid "Also apply to ({1}):"
+msgstr "Aplicar también a ({1}):"
+
+msgid "No other members in this squad."
+msgstr "No hay otros miembros en este escuadrón."
+
+msgid "Cleared title for {1} character."
+msgid_plural "Cleared title for {1} characters."
+msgstr[0] "Título borrado para {1} personaje."
+msgstr[1] "Títulos borrados para {1} personajes."
+
+msgid "Applied to {1} character."
+msgid_plural "Applied to {1} characters."
+msgstr[0] "Aplicado a {1} personaje."
+msgstr[1] "Aplicado a {1} personajes."
