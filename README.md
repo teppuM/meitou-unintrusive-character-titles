@@ -12,6 +12,10 @@ Requires MeitouClient 0.27.0 or newer. The original Kenshi ignores this mod.
 - Includes an **Also apply to** checklist of squadmates so you can apply the same prefix, suffix, or `{$n}` template (or clear titles) across multiple characters in one click, with `*` markers and hover tooltips showing who already has a title.
 - Stores formatting per save file keyed by each character's persistent lasting identifier. Underlying character names are never modified, so plastic-surgeon renames automatically update `{$n}` and uninstalling the mod cleanly restores original names.
 
+## Languages
+
+Works in English, Russian, French, Spanish and Simplified Chinese, following the language the game is set to.
+
 ## Installing
 
 1. Download the release zip from [Releases](https://github.com/teppuM/meitou-unintrusive-character-titles/releases) (or subscribe on the Steam Workshop).
