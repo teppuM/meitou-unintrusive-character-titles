@@ -9,8 +9,35 @@ namespace UnintrusiveCharacterTitles;
 /// </summary>
 public sealed class TitlesMod : IMod
 {
+    static ModContext? s_context;
+
+    /// <summary>
+    /// <paramref name="english"/> in the player's language (locale/&lt;code&gt;/LC_MESSAGES/unintrusive_character_titles.po), else as written.
+    /// </summary>
+    internal static string Tr(string english) => s_context?.Tr(english) ?? english;
+
+    /// <summary>
+    /// <see cref="Tr(string)"/> with <c>{1}</c>, <c>{2}</c> placeholders filled from <paramref name="args"/>.
+    /// </summary>
+    internal static string Tr(string english, params object?[] args) =>
+        s_context?.Tr(english, args) ?? string.Format(System.Globalization.CultureInfo.InvariantCulture, Placeholders(english), args);
+
+    /// <summary>
+    /// The singular or plural text for <paramref name="n"/> in the player's language, placeholders filled.
+    /// </summary>
+    internal static string Plural(string singular, string plural, long n, params object?[] args) =>
+        s_context?.Plural(singular, plural, n, args) ?? Tr(n == 1 ? singular : plural, args);
+
+    static string Placeholders(string text)
+    {
+        for (int i = 9; i >= 1; i--) text = text.Replace("{" + i + "}", "{" + (i - 1) + "}");
+        return text;
+    }
+
     public void Initialize(ModContext context)
     {
+        s_context = context;
+        context.AddTranslations(TitlesSystem.ModId.Replace('-', '_'));
         context.AddSystem(TitlesSystem.ModId, _ => new TitlesSystem(), SystemAnchor.End);
         context.AddUi(new TitlesUi(context));
         TitlesNetwork.Register(context);
@@ -18,10 +45,10 @@ public sealed class TitlesMod : IMod
                 context,
                 4, // MeitouOverviewTab.Squads
                 "titles",
-                "CHARACTER TITLES",
+                Tr("CHARACTER TITLES"),
                 () => TitlesUi.IsOpen,
                 TitlesUi.Toggle,
-                "Set display-only prefixes, suffixes, or replacement titles for your characters",
+                Tr("Set display-only prefixes, suffixes, or replacement titles for your characters"),
                 order: 0))
         {
             context.Log("MeitouUI Squads tab CHARACTER TITLES button registered.");
@@ -30,10 +57,10 @@ public sealed class TitlesMod : IMod
                 context,
                 "titles",
                 50,
-                "TITLES",
+                Tr("TITLES"),
                 () => TitlesUi.IsOpen,
                 TitlesUi.Toggle,
-                "Set display-only prefixes, suffixes, or replacement titles for your characters"))
+                Tr("Set display-only prefixes, suffixes, or replacement titles for your characters")))
         {
             context.Log("MeitouUI TITLES utility pill registered (fallback: overview tab hook unavailable).");
         }

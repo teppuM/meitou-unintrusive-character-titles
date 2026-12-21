@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "CHARACTER TITLES"
+msgstr "角色称号"
+
+msgid "TITLES"
+msgstr "称号"
+
+msgid "Set display-only prefixes, suffixes, or replacement titles for your characters"
+msgstr "为你的角色设置前缀、后缀或替换称号（仅用于显示）"
+
+msgid "BACK TO SQUADS"
+msgstr "返回小队"
+
+msgid "UNINTRUSIVE CHARACTER TITLES"
+msgstr "低调角色称号"
+
+msgid "MEMBERS ({1}/{2})"
+msgstr "成员（{1}/{2}）"
+
+msgid "SQUAD MEMBERS (* = titled)"
+msgstr "小队成员（* = 有称号）"
+
+msgid "Up"
+msgstr "上"
+
+msgid "Dn"
+msgstr "下"
+
+msgid "No characters in this squad."
+msgstr "该小队没有角色。"
+
+msgid "Current title: {1}"
+msgstr "当前称号：{1}"
+
+msgid "Select a player character on the left to edit their title."
+msgstr "在左侧选择一个角色来编辑其称号。"
+
+msgid "Clear title"
+msgstr "清除称号"
+
+msgid "Clear {1} title"
+msgid_plural "Clear {1} titles"
+msgstr[0] "清除 {1} 个称号"
+
+msgid "Apply to 1 character"
+msgstr "应用到 1 个角色"
+
+msgid "Apply to {1} character"
+msgid_plural "Apply to {1} characters"
+msgstr[0] "应用到 {1} 个角色"
+
+msgid "Editing: {1}"
+msgstr "正在编辑：{1}"
+
+msgid "Display only; exact spacing kept"
+msgstr "仅显示；保留原有空格"
+
+msgid "Prefix:"
+msgstr "前缀："
+
+msgid "Suffix:"
+msgstr "后缀："
+
+msgid "Replace ({$n}):"
+msgstr "替换 ({$n}):"
+
+msgid "Regular name"
+msgstr "原名"
+
+msgid "Replace template"
+msgstr "替换模板"
+
+msgid "Prefix + Suffix"
+msgstr "前缀 + 后缀"
+
+msgid "Preview: {1}"
+msgstr "预览：{1}"
+
+msgid "Show formatted name in:"
+msgstr "在以下位置显示称号："
+
+msgid "All"
+msgstr "全部"
+
+msgid "None"
+msgstr "无"
+
+msgid "Overhead label"
+msgstr "头顶名字"
+
+msgid "Name floating above the character in the world"
+msgstr "世界中角色头顶的名字"
+
+msgid "Squad bar & lists"
+msgstr "小队栏和列表"
+
+msgid "Squad bar portraits and the Squads management window"
+msgstr "小队栏头像和小队管理窗口"
+
+msgid "Character panels"
+msgstr "角色面板"
+
+msgid "Status panel, inventory, stats, and jobs"
+msgstr "状态面板、物品栏、属性和工作"
+
+msgid "Other windows"
+msgstr "其他窗口"
+
+msgid "Trade, crafting, faction, and other windows"
+msgstr "交易、制作、派系等窗口"
+
+msgid "Tooltips"
+msgstr "提示框"
+
+msgid "Item owner and crafter tooltips"
+msgstr "物品所有者和制作者提示"
+
+msgid "Right-click menu"
+msgstr "右键菜单"
+
+msgid "Right-click context menu title"
+msgstr "右键菜单标题"
+
+msgid "Notices & log"
+msgstr "通知和日志"
+
+msgid "Notices, world floaters, and the event log"
+msgstr "通知、世界中的浮动文字和事件日志"
+
+msgid "Dialogue & speech"
+msgstr "对话和话语"
+
+msgid "Dialogue window, speech bubbles, and dialogue tokens"
+msgstr "对话窗口、对话气泡和对话标记"
+
+msgid "Ignore town job titles (this character only)"
+msgstr "忽略城镇职务称号（仅此角色）"
+
+msgid "When checked, Fiefdom job titles are hidden on this character so only this title shows"
+msgstr "勾选后，此角色不显示 Fiefdom 的职务称号，只显示此称号"
+
+msgid "Also apply to ({1}/{2}, page {3}/{4}):"
+msgstr "同时应用到（{1}/{2}，第 {3}/{4} 页）："
+
+msgid "Also apply to ({1}, {2} selected):"
+msgstr "同时应用到（{1}，已选 {2} 个）："
+
+msgid "Also apply to ({1}):"
+msgstr "同时应用到（{1}）："
+
+msgid "No other members in this squad."
+msgstr "该小队没有其他成员。"
+
+msgid "Cleared title for {1} character."
+msgid_plural "Cleared title for {1} characters."
+msgstr[0] "已清除 {1} 个角色的称号。"
+
+msgid "Applied to {1} character."
+msgid_plural "Applied to {1} characters."
+msgstr[0] "已应用到 {1} 个角色。"

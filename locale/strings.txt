@@ -1,0 +1,63 @@
+# Unintrusive Character Titles: English ¦ Russian ¦ French ¦ Spanish ¦ Simplified Chinese. Written into locale/<code>/LC_MESSAGES/unintrusive_character_titles.po by
+# E:\Claude\Kenshi\mod-builder\translations\po.py write locale\strings.txt unintrusive_character_titles locale
+#ignore ¦ X
+#ignore ¦ <
+#ignore ¦ >
+#ignore ¦ [X]
+#ignore ¦ [ ]
+#ignore ¦ Center
+#ignore ¦ Left VCenter
+#ignore ¦ Right VCenter
+#ignore ¦ Kenshi_StandardFont_Medium
+CHARACTER TITLES ¦ ТИТУЛЫ ПЕРСОНАЖЕЙ ¦ TITRES DES PERSONNAGES ¦ TÍTULOS DE PERSONAJES ¦ 角色称号
+TITLES ¦ ТИТУЛЫ ¦ TITRES ¦ TÍTULOS ¦ 称号
+Set display-only prefixes, suffixes, or replacement titles for your characters ¦ Задать персонажам приставки, окончания или замену имени (только для показа) ¦ Définir des préfixes, suffixes ou titres de remplacement (affichage seulement) pour vos personnages ¦ Definir prefijos, sufijos o títulos de reemplazo (solo visuales) para tus personajes ¦ 为你的角色设置前缀、后缀或替换称号（仅用于显示）
+BACK TO SQUADS ¦ НАЗАД К ОТРЯДАМ ¦ RETOUR AUX ESCOUADES ¦ VOLVER AL ESCUADRÓN ¦ 返回小队
+UNINTRUSIVE CHARACTER TITLES ¦ НЕНАВЯЗЧИВЫЕ ТИТУЛЫ ¦ TITRES DISCRETS ¦ TÍTULOS DISCRETOS ¦ 低调角色称号
+MEMBERS ({1}/{2}) ¦ БОЙЦЫ ({1}/{2}) ¦ MEMBRES ({1}/{2}) ¦ MIEMBROS ({1}/{2}) ¦ 成员（{1}/{2}）
+SQUAD MEMBERS (* = titled) ¦ БОЙЦЫ ОТРЯДА (* = с титулом) ¦ MEMBRES (* = avec titre) ¦ MIEMBROS (* = con título) ¦ 小队成员（* = 有称号）
+Up ¦ Вверх ¦ Haut ¦ Arriba ¦ 上
+Dn ¦ Вниз ¦ Bas ¦ Abajo ¦ 下
+No characters in this squad. ¦ В этом отряде нет персонажей. ¦ Aucun personnage dans cette escouade. ¦ No hay personajes en este escuadrón. ¦ 该小队没有角色。
+Current title: {1} ¦ Текущий титул: {1} ¦ Titre actuel : {1} ¦ Título actual: {1} ¦ 当前称号：{1}
+Select a player character on the left to edit their title. ¦ Выберите персонажа слева, чтобы изменить его титул. ¦ Sélectionnez un personnage à gauche pour modifier son titre. ¦ Selecciona un personaje a la izquierda para editar su título. ¦ 在左侧选择一个角色来编辑其称号。
+Clear title ¦ Снять титул ¦ Effacer le titre ¦ Borrar título ¦ 清除称号
+Clear {1} title || Clear {1} titles ¦ Снять {1} титул || Снять {1} титула || Снять {1} титулов ¦ Effacer {1} titre || Effacer {1} titres ¦ Borrar {1} título || Borrar {1} títulos ¦ 清除 {1} 个称号
+Apply to 1 character ¦ Применить к 1 персонажу ¦ Appliquer à 1 personnage ¦ Aplicar a 1 personaje ¦ 应用到 1 个角色
+Apply to {1} character || Apply to {1} characters ¦ Применить к {1} персонажу || Применить к {1} персонажам || Применить к {1} персонажам ¦ Appliquer à {1} personnage || Appliquer à {1} personnages ¦ Aplicar a {1} personaje || Aplicar a {1} personajes ¦ 应用到 {1} 个角色
+Editing: {1} ¦ Правка: {1} ¦ Modification : {1} ¦ Editando: {1} ¦ 正在编辑：{1}
+Display only; exact spacing kept ¦ Только для показа; пробелы сохраняются ¦ Affichage seul ; espaces conservés ¦ Solo visual; se conservan los espacios ¦ 仅显示；保留原有空格
+Prefix: ¦ Приставка: ¦ Préfixe : ¦ Prefijo: ¦ 前缀：
+Suffix: ¦ Окончание: ¦ Suffixe : ¦ Sufijo: ¦ 后缀：
+Replace ({$n}): ¦ Замена ({$n}): ¦ Remplacer ({$n}) : ¦ Reemplazo ({$n}): ¦ 替换 ({$n}):
+Regular name ¦ Обычное имя ¦ Nom normal ¦ Nombre normal ¦ 原名
+Replace template ¦ Шаблон замены ¦ Modèle de remplacement ¦ Plantilla de reemplazo ¦ 替换模板
+Prefix + Suffix ¦ Приставка + окончание ¦ Préfixe + suffixe ¦ Prefijo + sufijo ¦ 前缀 + 后缀
+Preview: {1} ¦ Предпросмотр: {1} ¦ Aperçu : {1} ¦ Vista previa: {1} ¦ 预览：{1}
+Show formatted name in: ¦ Показывать титул в: ¦ Afficher le titre dans : ¦ Mostrar el título en: ¦ 在以下位置显示称号：
+All ¦ Все ¦ Tout ¦ Todo ¦ 全部
+None ¦ Нет ¦ Aucun ¦ Ninguno ¦ 无
+Overhead label ¦ Подпись над головой ¦ Étiquette au-dessus ¦ Etiqueta superior ¦ 头顶名字
+Name floating above the character in the world ¦ Имя над персонажем в игровом мире ¦ Nom flottant au-dessus du personnage dans le monde ¦ Nombre flotando sobre el personaje en el mundo ¦ 世界中角色头顶的名字
+Squad bar & lists ¦ Панель отряда и списки ¦ Barre d'escouade et listes ¦ Barra del escuadrón y listas ¦ 小队栏和列表
+Squad bar portraits and the Squads management window ¦ Портреты на панели отряда и окно управления отрядами ¦ Portraits de la barre d'escouade et fenêtre de gestion des escouades ¦ Retratos de la barra del escuadrón y la ventana de gestión de escuadrones ¦ 小队栏头像和小队管理窗口
+Character panels ¦ Панели персонажа ¦ Panneaux du personnage ¦ Paneles del personaje ¦ 角色面板
+Status panel, inventory, stats, and jobs ¦ Панель состояния, инвентарь, навыки и задачи ¦ Panneau d'état, inventaire, statistiques et tâches ¦ Panel de estado, inventario, estadísticas y tareas ¦ 状态面板、物品栏、属性和工作
+Other windows ¦ Другие окна ¦ Autres fenêtres ¦ Otras ventanas ¦ 其他窗口
+Trade, crafting, faction, and other windows ¦ Торговля, ремесло, фракции и другие окна ¦ Commerce, artisanat, factions et autres fenêtres ¦ Comercio, fabricación, facciones y otras ventanas ¦ 交易、制作、派系等窗口
+Tooltips ¦ Подсказки ¦ Infobulles ¦ Descripciones emergentes ¦ 提示框
+Item owner and crafter tooltips ¦ Подсказки о владельце и мастере предмета ¦ Infobulles du propriétaire et de l'artisan d'un objet ¦ Descripciones del dueño y del fabricante de objetos ¦ 物品所有者和制作者提示
+Right-click menu ¦ Меню правой кнопки ¦ Menu clic droit ¦ Menú del clic derecho ¦ 右键菜单
+Right-click context menu title ¦ Заголовок контекстного меню ¦ Titre du menu contextuel ¦ Título del menú contextual ¦ 右键菜单标题
+Notices & log ¦ Уведомления и журнал ¦ Notifications et journal ¦ Avisos y registro ¦ 通知和日志
+Notices, world floaters, and the event log ¦ Уведомления, всплывающий текст в мире и журнал событий ¦ Notifications, textes flottants et journal des événements ¦ Avisos, textos flotantes y registro de eventos ¦ 通知、世界中的浮动文字和事件日志
+Dialogue & speech ¦ Диалоги и речь ¦ Dialogues et paroles ¦ Diálogos y habla ¦ 对话和话语
+Dialogue window, speech bubbles, and dialogue tokens ¦ Окно диалога, реплики и подстановки в диалогах ¦ Fenêtre de dialogue, bulles de parole et jetons de dialogue ¦ Ventana de diálogo, bocadillos y marcadores de diálogo ¦ 对话窗口、对话气泡和对话标记
+Ignore town job titles (this character only) ¦ Скрыть городские должности (только у этого персонажа) ¦ Ignorer les titres de poste en ville (ce personnage seulement) ¦ Ignorar títulos de trabajo del pueblo (solo este personaje) ¦ 忽略城镇职务称号（仅此角色）
+When checked, Fiefdom job titles are hidden on this character so only this title shows ¦ Если отмечено, должности Fiefdom у этого персонажа скрыты и виден только этот титул ¦ Si coché, les titres de poste de Fiefdom sont masqués sur ce personnage et seul ce titre s'affiche ¦ Si está marcado, los títulos de trabajo de Fiefdom se ocultan en este personaje y solo se muestra este título ¦ 勾选后，此角色不显示 Fiefdom 的职务称号，只显示此称号
+Also apply to ({1}/{2}, page {3}/{4}): ¦ Также применить к ({1}/{2}, стр. {3}/{4}): ¦ Appliquer aussi à ({1}/{2}, page {3}/{4}) : ¦ Aplicar también a ({1}/{2}, página {3}/{4}): ¦ 同时应用到（{1}/{2}，第 {3}/{4} 页）：
+Also apply to ({1}, {2} selected): ¦ Также применить к ({1}, выбрано: {2}): ¦ Appliquer aussi à ({1}, {2} sélectionnés) : ¦ Aplicar también a ({1}, {2} seleccionados): ¦ 同时应用到（{1}，已选 {2} 个）：
+Also apply to ({1}): ¦ Также применить к ({1}): ¦ Appliquer aussi à ({1}) : ¦ Aplicar también a ({1}): ¦ 同时应用到（{1}）：
+No other members in this squad. ¦ Других бойцов в отряде нет. ¦ Aucun autre membre dans cette escouade. ¦ No hay más miembros en este escuadrón. ¦ 该小队没有其他成员。
+Cleared title for {1} character. || Cleared title for {1} characters. ¦ Титул снят у {1} персонажа. || Титул снят у {1} персонажей. || Титул снят у {1} персонажей. ¦ Titre effacé pour {1} personnage. || Titres effacés pour {1} personnages. ¦ Título borrado de {1} personaje. || Títulos borrados de {1} personajes. ¦ 已清除 {1} 个角色的称号。
+Applied to {1} character. || Applied to {1} characters. ¦ Применено к {1} персонажу. || Применено к {1} персонажам. || Применено к {1} персонажам. ¦ Appliqué à {1} personnage. || Appliqué à {1} personnages. ¦ Aplicado a {1} personaje. || Aplicado a {1} personajes. ¦ 已应用到 {1} 个角色。

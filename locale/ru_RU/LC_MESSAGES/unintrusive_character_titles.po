@@ -1,0 +1,173 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru_RU\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "CHARACTER TITLES"
+msgstr "ТИТУЛЫ ПЕРСОНАЖЕЙ"
+
+msgid "TITLES"
+msgstr "ТИТУЛЫ"
+
+msgid "Set display-only prefixes, suffixes, or replacement titles for your characters"
+msgstr "Задать персонажам приставки, окончания или замену имени (только для показа)"
+
+msgid "BACK TO SQUADS"
+msgstr "НАЗАД К ОТРЯДАМ"
+
+msgid "UNINTRUSIVE CHARACTER TITLES"
+msgstr "НЕНАВЯЗЧИВЫЕ ТИТУЛЫ"
+
+msgid "MEMBERS ({1}/{2})"
+msgstr "БОЙЦЫ ({1}/{2})"
+
+msgid "SQUAD MEMBERS (* = titled)"
+msgstr "БОЙЦЫ ОТРЯДА (* = с титулом)"
+
+msgid "Up"
+msgstr "Вверх"
+
+msgid "Dn"
+msgstr "Вниз"
+
+msgid "No characters in this squad."
+msgstr "В этом отряде нет персонажей."
+
+msgid "Current title: {1}"
+msgstr "Текущий титул: {1}"
+
+msgid "Select a player character on the left to edit their title."
+msgstr "Выберите персонажа слева, чтобы изменить его титул."
+
+msgid "Clear title"
+msgstr "Снять титул"
+
+msgid "Clear {1} title"
+msgid_plural "Clear {1} titles"
+msgstr[0] "Снять {1} титул"
+msgstr[1] "Снять {1} титула"
+msgstr[2] "Снять {1} титулов"
+
+msgid "Apply to 1 character"
+msgstr "Применить к 1 персонажу"
+
+msgid "Apply to {1} character"
+msgid_plural "Apply to {1} characters"
+msgstr[0] "Применить к {1} персонажу"
+msgstr[1] "Применить к {1} персонажам"
+msgstr[2] "Применить к {1} персонажам"
+
+msgid "Editing: {1}"
+msgstr "Правка: {1}"
+
+msgid "Display only; exact spacing kept"
+msgstr "Только для показа; пробелы сохраняются"
+
+msgid "Prefix:"
+msgstr "Приставка:"
+
+msgid "Suffix:"
+msgstr "Окончание:"
+
+msgid "Replace ({$n}):"
+msgstr "Замена ({$n}):"
+
+msgid "Regular name"
+msgstr "Обычное имя"
+
+msgid "Replace template"
+msgstr "Шаблон замены"
+
+msgid "Prefix + Suffix"
+msgstr "Приставка + окончание"
+
+msgid "Preview: {1}"
+msgstr "Предпросмотр: {1}"
+
+msgid "Show formatted name in:"
+msgstr "Показывать титул в:"
+
+msgid "All"
+msgstr "Все"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "Overhead label"
+msgstr "Подпись над головой"
+
+msgid "Name floating above the character in the world"
+msgstr "Имя над персонажем в игровом мире"
+
+msgid "Squad bar & lists"
+msgstr "Панель отряда и списки"
+
+msgid "Squad bar portraits and the Squads management window"
+msgstr "Портреты на панели отряда и окно управления отрядами"
+
+msgid "Character panels"
+msgstr "Панели персонажа"
+
+msgid "Status panel, inventory, stats, and jobs"
+msgstr "Панель состояния, инвентарь, навыки и задачи"
+
+msgid "Other windows"
+msgstr "Другие окна"
+
+msgid "Trade, crafting, faction, and other windows"
+msgstr "Торговля, ремесло, фракции и другие окна"
+
+msgid "Tooltips"
+msgstr "Подсказки"
+
+msgid "Item owner and crafter tooltips"
+msgstr "Подсказки о владельце и мастере предмета"
+
+msgid "Right-click menu"
+msgstr "Меню правой кнопки"
+
+msgid "Right-click context menu title"
+msgstr "Заголовок контекстного меню"
+
+msgid "Notices & log"
+msgstr "Уведомления и журнал"
+
+msgid "Notices, world floaters, and the event log"
+msgstr "Уведомления, всплывающий текст в мире и журнал событий"
+
+msgid "Dialogue & speech"
+msgstr "Диалоги и речь"
+
+msgid "Dialogue window, speech bubbles, and dialogue tokens"
+msgstr "Окно диалога, реплики и подстановки в диалогах"
+
+msgid "Ignore town job titles (this character only)"
+msgstr "Скрыть городские должности (только у этого персонажа)"
+
+msgid "When checked, Fiefdom job titles are hidden on this character so only this title shows"
+msgstr "Если отмечено, должности Fiefdom у этого персонажа скрыты и виден только этот титул"
+
+msgid "Also apply to ({1}/{2}, page {3}/{4}):"
+msgstr "Также применить к ({1}/{2}, стр. {3}/{4}):"
+
+msgid "Also apply to ({1}, {2} selected):"
+msgstr "Также применить к ({1}, выбрано: {2}):"
+
+msgid "Also apply to ({1}):"
+msgstr "Также применить к ({1}):"
+
+msgid "No other members in this squad."
+msgstr "Других бойцов в отряде нет."
+
+msgid "Cleared title for {1} character."
+msgid_plural "Cleared title for {1} characters."
+msgstr[0] "Титул снят у {1} персонажа."
+msgstr[1] "Титул снят у {1} персонажей."
+msgstr[2] "Титул снят у {1} персонажей."
+
+msgid "Applied to {1} character."
+msgid_plural "Applied to {1} characters."
+msgstr[0] "Применено к {1} персонажу."
+msgstr[1] "Применено к {1} персонажам."
+msgstr[2] "Применено к {1} персонажам."

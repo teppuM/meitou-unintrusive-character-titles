@@ -1,7 +1,7 @@
 {
   "id": "unintrusive-character-titles",
   "apiVersion": 4,
-  "version": "0.4.1",
+  "version": "0.4.2",
   "assemblies": ["UnintrusiveCharacterTitles.dll"],
   "entry": "UnintrusiveCharacterTitles.TitlesMod",
   "gameVersion": ">=0.27.0"
