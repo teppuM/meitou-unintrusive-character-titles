@@ -70,7 +70,7 @@ public sealed class TitlesMod : IMod
         });
         context.AddConsoleCommand(
             "titles",
-            "titles [open|close|list|set <name> <prefix>|<suffix>|<replace>|clear <name>]",
+            "titles [open|close|list|set <name> <prefix>|<suffix>|<replace>|<full/prefix/name>|clear <name>]",
             "Open the Unintrusive Character Titles editor or inspect/set display titles.",
             cmd => RunConsole(cmd, context));
         context.Log("Unintrusive Character Titles loaded.");
@@ -133,7 +133,7 @@ public sealed class TitlesMod : IMod
                 foreach (var m in sq.Members)
                 {
                     if (view.Rules.TryGetValue(m.LastingId, out var r))
-                        sb.AppendLine($"  [{sq.Name}] {m.RegularName} -> {r.Format(m.RegularName)} (places={r.Places})");
+                        sb.AppendLine($"  [{sq.Name}] {m.RegularName} -> {r.Format(m.RegularName)} (places={r.Places}, dialogue={r.DialogueMode}: {r.FormatDialogue(m.RegularName)})");
                     else
                         sb.AppendLine($"  [{sq.Name}] {m.RegularName}");
                 }
@@ -154,7 +154,7 @@ public sealed class TitlesMod : IMod
         {
             string rest = raw[4..].Trim();
             int sp = rest.IndexOf(' ');
-            if (sp <= 0) return "Usage: titles set <name> <prefix>|<suffix>|<replace>";
+            if (sp <= 0) return "Usage: titles set <name> <prefix>|<suffix>|<replace>|<full/prefix/name>";
             string who = rest[..sp].Trim();
             string spec = rest[(sp + 1)..];
             var match = FindMember(view, who);
@@ -164,12 +164,18 @@ public sealed class TitlesMod : IMod
             string prefix = parts.Length > 0 ? parts[0] : "";
             string suffix = parts.Length > 1 ? parts[1] : "";
             string replace = parts.Length > 2 ? parts[2] : "";
-            var rule = TitleRule.Clean(prefix, suffix, replace, TitlePlaces.All);
+            var mode = (parts.Length > 3 ? parts[3].Trim().ToLowerInvariant() : "") switch
+            {
+                "prefix" => TitleDialogueMode.PrefixOnly,
+                "name" => TitleDialogueMode.NameOnly,
+                _ => TitleDialogueMode.Full,
+            };
+            var rule = TitleRule.Clean(prefix, suffix, replace, TitleRule.WithDialogueMode(TitlePlaces.All, mode));
             context.Enqueue(new SetTitlesCommand([match.LastingId], rule) { Tick = cmd.Tick });
             return $"Queued title for {match.RegularName}: {rule.Format(match.RegularName)}";
         }
 
-        return "Usage: titles [open|close|list|set <name> <prefix>|<suffix>|<replace>|clear <name>]";
+        return "Usage: titles [open|close|list|set <name> <prefix>|<suffix>|<replace>|<full/prefix/name>|clear <name>]";
     }
 
     static MemberView? FindMember(TitlesSnapshot view, string query)

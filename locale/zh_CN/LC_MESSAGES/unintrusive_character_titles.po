@@ -132,11 +132,26 @@ msgstr "通知和日志"
 msgid "Notices, world floaters, and the event log"
 msgstr "通知、世界中的浮动文字和事件日志"
 
-msgid "Dialogue & speech"
-msgstr "对话和话语"
+msgid "In dialogue:"
+msgstr "对话中："
 
-msgid "Dialogue window, speech bubbles, and dialogue tokens"
-msgstr "对话窗口、对话气泡和对话标记"
+msgid "Full"
+msgstr "完整"
+
+msgid "Prefix only"
+msgstr "仅前缀"
+
+msgid "Name only"
+msgstr "仅名字"
+
+msgid "Dialogue and speech bubbles use the full title"
+msgstr "对话和气泡使用完整称号"
+
+msgid "Dialogue and speech bubbles use everything up to the name and drop the rest"
+msgstr "对话和气泡使用到名字为止的部分，省略其后内容"
+
+msgid "Dialogue and speech bubbles use the regular name alone"
+msgstr "对话和气泡只使用原名"
 
 msgid "Ignore town job titles (this character only)"
 msgstr "忽略城镇职务称号（仅此角色）"

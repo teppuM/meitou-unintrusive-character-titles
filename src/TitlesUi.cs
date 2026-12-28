@@ -222,6 +222,54 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         registration.Contribute(UiSlots.Overlay, frame => BuildWindow(frame, keys), order: 1015);
     }
 
+    static volatile Func<ulong, ShownPlace, bool>? s_fiefdomHasTitleAt;
+    static int s_fiefdomCheckedAsmCount = -1;
+    static bool s_fiefdomFound;
+
+    static bool HasFiefdomJobTitleAt(ulong lastingId, ShownPlace place)
+    {
+        if (lastingId == 0) return false;
+        if (!Volatile.Read(ref s_fiefdomFound))
+        {
+            var asms = AppDomain.CurrentDomain.GetAssemblies();
+            if (asms.Length != Volatile.Read(ref s_fiefdomCheckedAsmCount))
+            {
+                foreach (var asm in asms)
+                {
+                    var sysType = asm.GetType("Fiefdom.FiefdomSystem");
+                    if (sysType is null) continue;
+                    var m = sysType.GetMethod("HasActiveJobTitleAt",
+                        System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static,
+                        [typeof(ulong), typeof(ShownPlace)]);
+                    if (m is not null)
+                        s_fiefdomHasTitleAt = m.CreateDelegate<Func<ulong, ShownPlace, bool>>();
+                    Volatile.Write(ref s_fiefdomFound, true);
+                    break;
+                }
+                Volatile.Write(ref s_fiefdomCheckedAsmCount, asms.Length);
+            }
+        }
+        return s_fiefdomHasTitleAt is { } check && check(lastingId, place);
+    }
+
+    static readonly Func<ShownTextContext, string?> s_getShownOriginal = BuildShownOriginalGetter();
+
+    static Func<ShownTextContext, string?> BuildShownOriginalGetter()
+    {
+        var prop = typeof(ShownTextContext).GetProperty("Original", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+        if (prop?.PropertyType == typeof(string) && prop.GetMethod is { } getter)
+        {
+            try
+            {
+                var p = System.Linq.Expressions.Expression.Parameter(typeof(ShownTextContext), "ctx");
+                return System.Linq.Expressions.Expression.Lambda<Func<ShownTextContext, string?>>(
+                    System.Linq.Expressions.Expression.Property(p, getter), p).Compile();
+            }
+            catch { }
+        }
+        return static _ => null;
+    }
+
     static string? FormatShownText(ShownTextContext ctx)
     {
         if (ctx.Character == 0) return null;
@@ -230,9 +278,10 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
 
         var rules = TitlesSystem.View.Rules;
         if (rules.Count == 0 || !rules.TryGetValue(ctx.Character, out var rule)) return null;
-        if (rule.IsEmpty || !rule.AppliesTo(ctx.Place)) return null;
-
-        return rule.Format(ctx.Text);
+        if (!rule.IgnoresExternalTitles && HasFiefdomJobTitleAt(ctx.Character, ctx.Place)) return null;
+        string? orig = rule.IgnoresExternalTitles ? s_getShownOriginal(ctx) : null;
+        string baseText = !string.IsNullOrEmpty(orig) ? orig : ctx.Text;
+        return rule.FormatAt(baseText, ctx.Place);
     }
 
     static UiNode BuildSquadsTabButton(UiScreenContext ctx, Keys keys)
@@ -289,7 +338,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
 
         float scale = Math.Clamp(Math.Min(frame.Viewport.Width / 1280f, frame.Viewport.Height / 720f), 0.85f, 1.35f);
         float winW = 790f * scale;
-        float winH = 528f * scale;
+        float winH = 554f * scale;
         float left = Math.Max(8f, (frame.Viewport.Width - winW) * 0.5f);
         float top = Math.Max(8f, (frame.Viewport.Height - winH) * 0.5f);
 
@@ -579,7 +628,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         card.Children.Add(prevBox);
         y += 36f;
 
-        // Display-place checkboxes (2 columns x 4 rows)
+        // Checkboxes for the seven places outside dialogue (2 columns x 4 rows)
         card.Children.Add(new UiNode(keys.Node("places-lbl"), UiNodeKind.Label)
         {
             Placement = P(innerW - 120f, 20f, pad, y),
@@ -622,6 +671,38 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
             });
         }
         y += 98f;
+
+        // How the title is spoken in dialogue, with the result beside the choices
+        const float dlgLblW = 92f;
+        var dlgMode = draftRule.DialogueMode;
+        card.Children.Add(new UiNode(keys.Node("dialogue-lbl"), UiNodeKind.Label)
+        {
+            Placement = P(dlgLblW, 22f, pad, y),
+            Style = keys.Note,
+            Text = TitlesMod.Tr("In dialogue:"),
+        });
+        float dx = pad + dlgLblW;
+        foreach (var (mode, label, desc) in TitleRule.AllDialogueModes)
+        {
+            float bw = mode == TitleDialogueMode.Full ? 72f : 118f;
+            card.Children.Add(new UiNode(keys.Node($"dialogue-{(int)mode}"), UiNodeKind.Button)
+            {
+                Placement = P(bw, 22f, dx, y),
+                Style = mode == dlgMode ? keys.ButtonChosen : keys.Button,
+                Text = TitlesMod.Tr(label),
+                Tooltip = TitlesMod.Tr(desc),
+                Action = keys.Do,
+                Argument = "dialogue:" + ((int)mode).ToString(CultureInfo.InvariantCulture),
+            });
+            dx += bw + 4f;
+        }
+        card.Children.Add(new UiNode(keys.Node("dialogue-preview"), UiNodeKind.Label)
+        {
+            Placement = P(pad + innerW - dx - 4f, 22f, dx + 4f, y),
+            Style = keys.TextGold,
+            Text = draftRule.FormatDialogue(member.RegularName),
+        });
+        y += 26f;
 
         // Per-character option to suppress external town job titles (e.g. Fiefdom)
         bool ignoreExt = (s_places & TitlePlaces.IgnoreExternalTitles) != 0;
@@ -870,13 +951,13 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         }
         if (argument == "places:all")
         {
-            s_places = TitlePlaces.All | (s_places & TitlePlaces.IgnoreExternalTitles);
+            s_places |= TitlePlaces.NonDialogue;
             s_status = "";
             return;
         }
         if (argument == "places:none")
         {
-            s_places = s_places & TitlePlaces.IgnoreExternalTitles;
+            s_places &= ~TitlePlaces.NonDialogue;
             s_status = "";
             return;
         }
@@ -890,6 +971,13 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
             && int.TryParse(argument.AsSpan(6), NumberStyles.Integer, CultureInfo.InvariantCulture, out int flagInt))
         {
             s_places ^= (TitlePlaces)flagInt;
+            s_status = "";
+            return;
+        }
+        if (argument.StartsWith("dialogue:", StringComparison.Ordinal)
+            && int.TryParse(argument.AsSpan(9), NumberStyles.Integer, CultureInfo.InvariantCulture, out int modeInt))
+        {
+            s_places = TitleRule.WithDialogueMode(s_places, (TitleDialogueMode)modeInt);
             s_status = "";
             return;
         }

@@ -8,7 +8,8 @@ Requires MeitouClient 0.27.0 or newer. The original Kenshi ignores this mod.
 
 - Adds a **CHARACTER TITLES** button right beside **ADD SQUAD** inside the Squads management tab, keeping the character status panel and right-click menus completely untouched.
 - Sets a display-only **Prefix**, **Suffix**, and/or **Replace** template (using `{$n}` to insert the character's regular name) for any of your own player characters, keeping exact typed spacing and showing a live preview as you type.
-- Controls where each character's formatted name appears with eight per-character checkboxes: overhead world label, squad bar and lists, character panels, other windows, tooltips, right-click menu, notices and log, and dialogue and speech bubbles.
+- Controls where each character's formatted name appears with seven per-character checkboxes: overhead world label, squad bar and lists, character panels, other windows, tooltips, right-click menu, and notices and log.
+- Chooses how each character is addressed in dialogue and speech bubbles: **Full** (the whole title), **Prefix only** (everything up to the name, so "Sgt. Moo the Brave" is spoken as "Sgt. Moo"), or **Name only**.
 - Includes an **Also apply to** checklist of squadmates so you can apply the same prefix, suffix, or `{$n}` template (or clear titles) across multiple characters in one click, with `*` markers and hover tooltips showing who already has a title.
 - Stores formatting per save file keyed by each character's persistent lasting identifier. Underlying character names are never modified, so plastic-surgeon renames automatically update `{$n}` and uninstalling the mod cleanly restores original names.
 

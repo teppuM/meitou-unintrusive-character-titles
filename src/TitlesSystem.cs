@@ -7,9 +7,9 @@ using Meitou.Simulation.Factions;
 namespace UnintrusiveCharacterTitles;
 
 /// <summary>
-/// Sets or clears the display title rule for one or more player characters (identified by lasting id).
+/// Sets or clears the display title rule for one or more player characters (identified by lasting id). Applied at once while paused.
 /// </summary>
-public sealed record SetTitlesCommand(IReadOnlyList<ulong> LastingIds, TitleRule? Rule) : SimCommand;
+public sealed record SetTitlesCommand(IReadOnlyList<ulong> LastingIds, TitleRule? Rule) : SimCommand, IPausedCommand;
 
 public sealed record MemberView(ulong LastingId, CharacterId CharacterId, string RegularName, int SquadId);
 
@@ -32,7 +32,7 @@ public sealed record TitlesSnapshot(
 /// Deterministic simulation system storing per-character title rules in save data and publishing
 /// an immutable snapshot for the user interface and display-text hook.
 /// </summary>
-public sealed class TitlesSystem : ITickSystem, IModSaveData, IStateHashed, IWorldReady, ISnapshotSource
+public sealed class TitlesSystem : ITickSystem, IPausedCommandHandler, IModSaveData, IStateHashed, IWorldReady, ISnapshotSource
 {
     public const string ModId = "unintrusive-character-titles";
     public const int SaveFormatVersion = 1;

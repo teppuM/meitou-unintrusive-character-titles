@@ -134,11 +134,26 @@ msgstr "Avisos y registro"
 msgid "Notices, world floaters, and the event log"
 msgstr "Avisos, textos flotantes y registro de eventos"
 
-msgid "Dialogue & speech"
-msgstr "Diálogos y habla"
+msgid "In dialogue:"
+msgstr "En diálogo:"
 
-msgid "Dialogue window, speech bubbles, and dialogue tokens"
-msgstr "Ventana de diálogo, bocadillos y marcadores de diálogo"
+msgid "Full"
+msgstr "Completo"
+
+msgid "Prefix only"
+msgstr "Solo prefijo"
+
+msgid "Name only"
+msgstr "Solo nombre"
+
+msgid "Dialogue and speech bubbles use the full title"
+msgstr "Los diálogos y bocadillos usan el título completo"
+
+msgid "Dialogue and speech bubbles use everything up to the name and drop the rest"
+msgstr "Los diálogos y bocadillos usan todo hasta el nombre y omiten el resto"
+
+msgid "Dialogue and speech bubbles use the regular name alone"
+msgstr "Los diálogos y bocadillos usan solo el nombre normal"
 
 msgid "Ignore town job titles (this character only)"
 msgstr "Ignorar títulos de trabajo del pueblo (solo este personaje)"

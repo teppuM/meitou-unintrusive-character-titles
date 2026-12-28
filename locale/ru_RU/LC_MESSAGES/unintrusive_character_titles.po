@@ -136,11 +136,26 @@ msgstr "Уведомления и журнал"
 msgid "Notices, world floaters, and the event log"
 msgstr "Уведомления, всплывающий текст в мире и журнал событий"
 
-msgid "Dialogue & speech"
-msgstr "Диалоги и речь"
+msgid "In dialogue:"
+msgstr "В диалогах:"
 
-msgid "Dialogue window, speech bubbles, and dialogue tokens"
-msgstr "Окно диалога, реплики и подстановки в диалогах"
+msgid "Full"
+msgstr "Целиком"
+
+msgid "Prefix only"
+msgstr "Без окончания"
+
+msgid "Name only"
+msgstr "Только имя"
+
+msgid "Dialogue and speech bubbles use the full title"
+msgstr "В диалогах и репликах звучит титул целиком"
+
+msgid "Dialogue and speech bubbles use everything up to the name and drop the rest"
+msgstr "В диалогах и репликах звучит всё до имени включительно, остальное опускается"
+
+msgid "Dialogue and speech bubbles use the regular name alone"
+msgstr "В диалогах и репликах звучит только обычное имя"
 
 msgid "Ignore town job titles (this character only)"
 msgstr "Скрыть городские должности (только у этого персонажа)"
