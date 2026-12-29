@@ -1,3 +1,5 @@
+> **Moved:** Unintrusive Character Titles now lives in the shared [Kenshi Mods by Jame](https://github.com/teppuM/Kenshi-Mods-by-Jame/tree/main/unintrusive-character-titles) repository. Please report new issues on the [shared issue tracker](https://github.com/teppuM/Kenshi-Mods-by-Jame/issues) and find future releases on the [shared releases page](https://github.com/teppuM/Kenshi-Mods-by-Jame/releases).
+
 # Unintrusive Character Titles
 
 Display-only name prefixes, suffixes, and replacement templates (`{$n}`) for your player characters in [MeitouClient](https://meitou.kenshi.wiki), tucked neatly inside the Squads management tab.
